@@ -20,22 +20,17 @@ async function enviarOrcamento(event) {
     botao.innerText = "Enviando..."
     botao.disabled = true
 
-    const dados = {
-        access_key: "47b2d5b5-74e0-4f42-8499-b7408c00efed",
-        subject: "Novo Orçamento - Mario & Luigi",
-        nome: document.getElementById("input-nome").value,
-        telefone: document.getElementById("input-telefone").value,
-        problema: document.getElementById("input-mensagem").value
-    }
+    const formData = new FormData()
+    formData.append("access_key", "47b2d5b5-74e0-4f42-8499-b7408c00efed")
+    formData.append("subject", "Novo Orçamento - Mario & Luigi")
+    formData.append("Nome", document.getElementById("input-nome").value)
+    formData.append("Telefone", document.getElementById("input-telefone").value)
+    formData.append("Problema", document.getElementById("input-mensagem").value)
 
     try {
         const resposta = await fetch("https://web3forms.com", {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                Accept: "application/json"
-            },
-            body: JSON.stringify(dados)
+            body: formData
         })
 
         const resultado = await resposta.json()
@@ -45,10 +40,10 @@ async function enviarOrcamento(event) {
             form.reset()
             esconderForm()
         } else {
-            alert("Não foi possível enviar agora. Tente novamente.")
+            alert("Erro: " + resultado.message)
         }
     } catch (erro) {
-        alert("Erro de conexão ao enviar o orçamento.")
+        alert("Erro de rede: verifique sua conexão ou bloqueador de anúncios.")
     } finally {
         botao.innerText = "Pedir Orçamento"
         botao.disabled = false
