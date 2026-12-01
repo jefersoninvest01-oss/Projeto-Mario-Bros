@@ -2,7 +2,7 @@
 
 Este é o meu primeiro projeto prático na área de desenvolvimento web, criado durante os meus estudos de transição de carreira para o Full-Stack. O objetivo foi construir uma página de apresentação funcional, responsiva e interativa utilizando apenas HTML5 e CSS3 puro, sem depender de JavaScript.
 
-Acesse o projeto online: https://github.io
+Acesse o projeto online: • https://github.io
 
 ## O que foi desenvolvido
 
