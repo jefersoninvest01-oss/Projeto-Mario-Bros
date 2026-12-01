@@ -7,62 +7,48 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- GATILHO INVISÍVEL PARA ABRIR/FECHAR O FORMULÁRIO -->
-    <input type="checkbox" id="abrir-formulario" class="gatilho-modal">
 
-    <!-- MÁSCARA ESCURA QUE FECHA O FORMULÁRIO AO CLICAR FORA -->
-    <label for="abrir-formulario" class="mascara-formulario"></label>
+    <div class="mascara-formulario" onclick="esconderForm()"></div>
 
-    <!-- CABEÇALHO -->
     <header class="header">
-        <img src="./img/logo-header.png" alt="rosto do mario">
-        <a href="#">Home</a>
-        <label for="abrir-formulario" class="link-menu">Fale Conosco</label>
-        <a href="#">Nossos Serviços</a>
+        <img src="./img/logo-header.png" alt="logo mario">
+        <a>Home</a>
+        <a href="nossos-servicos.html">Nossos Serviços</a>
+        <a onclick="mostrarForm()">Fale Conosco</a>
     </header>
 
-    <div class="caixa-mae">
-        <!-- CAIXA 1 (Esquerda): Logo, Texto e Botão -->
-        <div class="caixa-principal">
-            <img src="./img/logo.png" alt="logo do mario" class="logo-mario">
-
+    <main class="caixa-mae">
+        <section class="caixa-principal">
+            <img src="./img/logo.png" alt="logo do mario bros" class="logo-mario">
             <p>Encanadores Mario & Luigi - Resolvendo Seus Problemas Hidráulicos Com Estilo!</p>
             <p>Você já se encontrou em uma situação de emergência com encanamento? Vazamentos inesperados, canos entupidos ou torneiras que não param de pingar? Não se preocupe, porque estamos aqui para salvar o dia! Apresentamos a vocês os encanadores mais famosos do Reino dos Cogumelos - Mario e Luigi!</p>
 
-            <!-- BOTÃO VERMELHO QUE ABRE O FORMULÁRIO -->
-            <label for="abrir-formulario" class="btn-contato">Entre em contato</label>
-        </div>
+            <button class="btn-contato" onclick="mostrarForm()">Entre em contato</button>
+        </section>
 
-        <!-- CAIXA 2 (Direita): Imagem do Mario e Luigi -->
         <div class="caixa-imagem">
             <img src="./img/mario.png" alt="logo mario e luigi" class="imagem-mario-luigi">
         </div>
-    </div>
+    </main>
 
-    <!-- FORMULÁRIO DE ORÇAMENTO -->
-    <form class="formulario-fale-conosco" onsubmit="enviarOrcamento(event)">
-        <div class="topo-form">
-            <h3>Pedir Orçamento</h3>
-            <label for="abrir-formulario" class="btn-fechar" title="Fechar">✕</label>
-        </div>
-
-        <input type="text" id="input-nome" name="Nome" placeholder="Seu nome" required>
-        <input type="tel" id="input-telefone" name="Telefone" placeholder="Seu telefone / WhatsApp" required>
-        <textarea id="input-mensagem" name="Problema" placeholder="Digite seu problema hidráulico aqui..." rows="4" required></textarea>
-
-        <button type="submit">Pedir Orçamento</button>
-    </form>
-
-    <!-- CAIXA DO VÍDEO -->
     <div class="caixa-video">
         <video src="./img/video.mp4" autoplay muted loop playsinline></video>
         <div class="mascara"></div>
     </div>
 
-    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
-    <a href="https://wa.me/5571984765758?text=Quero%20saber%20mais%20sobre%20os%20servi%C3%A7os%20!" target="_blank" class="link-whatsapp">
+    <a href="https://wa.me/5571984765758?text=Quero%20saber%20mais%20sobre%20os%20servi%C3%A7os%20!" class="link-whatsapp" target="_blank">
         <img src="./img/whatsapp.png" alt="link para o whatsapp">
     </a>
+
+    <form class="formulario-fale-conosco" action="https://formsubmit.co" method="POST">
+        <input type="hidden" name="_subject" value="Novo Orçamento - Mario & Luigi">
+        <input type="hidden" name="_captcha" value="false">
+
+        <input placeholder="Seu nome" type="text" name="nome" required>
+        <input placeholder="Seu telefone" type="tel" name="telefone" required>
+        <textarea placeholder="Digite seu problema aqui..." name="mensagem" required></textarea>
+        <button type="submit">Pedir Orçamento</button>
+    </form>
 
     <script src="scripts.js"></script>
 </body>
