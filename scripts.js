@@ -13,18 +13,13 @@ function esconderForm() {
     mascara.style.visibility = "hidden";
 }
 
-// Resposta imediata no clique do botão
+// Muda o botão na hora do clique
 form.addEventListener("submit", () => {
     const botao = form.querySelector("button");
     botao.innerText = "Enviando... Aguarde!";
     botao.style.backgroundColor = "#555";
     botao.style.cursor = "not-allowed";
 });
-
-
-
-
-
 
 
 

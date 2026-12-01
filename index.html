@@ -40,16 +40,16 @@
         <img src="./img/whatsapp.png" alt="link para o whatsapp">
     </a>
 
-        <form class="formulario-fale-conosco" action="https://formsubmit.co/jefersonr8w@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="Novo Orçamento - Mario & Luigi">
-        <input type="hidden" name="_captcha" value="false">
+        <form class="formulario-fale-conosco" action="https://api.web3forms.com/submit" method="POST">
+    <!-- Sua chave do Web3Forms já configurada -->
+    <input type="hidden" name="access_key" value="47b2d5b5-74e0-4f42-8499-b7408c00efed">
+    <input type="hidden" name="subject" value="Novo Orçamento - Mario & Luigi">
 
-        <input placeholder="Seu nome" type="text" name="nome" required>
-        <input placeholder="Seu telefone" type="tel" name="telefone" required>
-        <textarea placeholder="Digite seu problema aqui..." name="mensagem" required></textarea>
-        <button type="submit">Pedir Orçamento</button>
-    </form>
-
+    <input placeholder="Seu nome" type="text" name="nome" required>
+    <input placeholder="Seu telefone" type="tel" name="telefone" required>
+    <textarea placeholder="Digite seu problema aqui..." name="mensagem" required></textarea>
+    <button type="submit">Pedir Orçamento</button>
+</form>
     <script src="scripts.js"></script>
 </body>
 </html>
