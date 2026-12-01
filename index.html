@@ -1,81 +1,55 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mario Bros</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
 
-
-    <input type="checkbox" id="abrir-formulario" class="gatilho-modal">
-
-
-    <label for="abrir-formulario" class="mascara-formulario"></label>
-
+    <div class="mascara-formulario" onclick="esconderForm()"></div>
 
     <header class="header">
-        <img src="./img/logo-header.png" alt="rosto do mario">
-        <a href="#">Home</a>
-        <label for="abrir-formulario" class="link-menu">Fale Conosco</label>
-        <a href="#">Nossos Serviços</a>
+        <img src="./img/logo-header.png" alt="logo mario">
+        <a>Home</a>
+        <a href="nossos-servicos.html">Nossos Serviços</a>
+        <a onclick="mostrarForm()">Fale Conosco</a>
     </header>
 
-    <div class="caixa-mae">
-
-
-        <div class="caixa-principal">
-            <img src="./img/logo.png" alt="logo do mario" class="logo-mario">
-
+    <main class="caixa-mae">
+        <section class="caixa-principal">
+            <img src="./img/logo.png" alt="logo do mario bros" class="logo-mario">
             <p>Encanadores Mario & Luigi - Resolvendo Seus Problemas Hidráulicos Com Estilo!</p>
-            <p>Você já se encontrou em uma situação de emergência com encanamento? Vazamentos inesperados, canos
-                entupidos ou torneiras que não param de pingar? Não se preocupe, porque estamos aqui para salvar o dia!
-                Apresentamos a vocês os encanadores mais famosos do Reino dos Cogumelos - Mario e Luigi!</p>
+            <p>Você já se encontrou em uma situação de emergência com encanamento? Vazamentos inesperados, canos entupidos ou torneiras que não param de pingar? Não se preocupe, porque estamos aqui para salvar o dia! Apresentamos a vocês os encanadores mais famosos do Reino dos Cogumelos - Mario e Luigi!</p>
 
-
-            <label for="abrir-formulario" class="btn-contato">Entre em contato</label>
-        </div>
-
+            <button class="btn-contato" onclick="mostrarForm()">Entre em contato</button>
+        </section>
 
         <div class="caixa-imagem">
             <img src="./img/mario.png" alt="logo mario e luigi" class="imagem-mario-luigi">
         </div>
-
-    </div>
-
-
-    <form action="https://google.com" method="GET" target="_blank" class="formulario-fale-conosco">
-        <div class="topo-form">
-            <h3>Pedir Orçamento</h3>
-            <label for="abrir-formulario" class="btn-fechar" title="Fechar">✕</label>
-        </div>
-
-
-        <input type="hidden" name="view" value="cm">
-        <input type="hidden" name="to" value="jefersonr8w@gmail.com">
-        <input type="hidden" name="su" value="Novo Orçamento - Site Mario Bros">
-
-        <input type="text" name="Nome" placeholder="Seu nome" required>
-        <input type="tel" name="Telefone" placeholder="Seu telefone / WhatsApp" required>
-        <textarea name="body" placeholder="Digite seu problema hidráulico aqui..." rows="4" required></textarea>
-
-        <button type="submit">Pedir Orçamento</button>
-    </form>
-
+    </main>
 
     <div class="caixa-video">
         <video src="./img/video.mp4" autoplay muted loop playsinline></video>
         <div class="mascara"></div>
     </div>
 
-
-    <a href="https://whatsapp.com" target="_blank" class="link-whatsapp">
+    <a href="https://wa.me/5571984765758?text=Quero%20saber%20mais%20sobre%20os%20servi%C3%A7os%20!" class="link-whatsapp" target="_blank">
         <img src="./img/whatsapp.png" alt="link para o whatsapp">
     </a>
 
-</body>
+    <form class="formulario-fale-conosco" action="https://formsubmit.co" method="POST">
+        <input type="hidden" name="_subject" value="Novo Orçamento - Mario & Luigi">
+        <input type="hidden" name="_captcha" value="false">
 
+        <input placeholder="Seu nome" type="text" name="nome" required>
+        <input placeholder="Seu telefone" type="tel" name="telefone" required>
+        <textarea placeholder="Digite seu problema aqui..." name="mensagem" required></textarea>
+        <button type="submit">Pedir Orçamento</button>
+    </form>
+
+    <script src="scripts.js"></script>
+</body>
 </html>

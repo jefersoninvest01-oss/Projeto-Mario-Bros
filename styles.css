@@ -2,56 +2,43 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Mukta', sans-serif;
 }
 
 body {
     min-height: 100vh;
 }
 
-
-.gatilho-modal {
-    display: none;
-}
-
-
 .header {
     display: flex;
     align-items: center;
     gap: 30px;
     margin: 30px;
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 10;
 }
 
 .header img {
     height: 60px;
 }
 
-.header a,
-.link-menu {
+.header a {
     color: white;
-    font-size: 20px;
-    text-decoration: none;
+    font-size: 24px;
     cursor: pointer;
+    text-decoration: none;
     transition: 0.3s ease-in-out;
 }
 
-.header a:hover,
-.link-menu:hover {
-    color: #c51111;
-    font-size: 22px;
+.header a:hover {
+    color: #C51111;
+    font-size: 26px;
 }
-
 
 .caixa-mae {
     display: flex;
     align-items: center;
     justify-content: space-around;
-    padding: 0 80px;
-    min-height: 100vh;
+    padding: 40px 100px;
+    min-height: 80vh;
 }
 
 .caixa-principal {
@@ -60,32 +47,29 @@ body {
 
 .logo-mario {
     height: 200px;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 p {
     color: white;
-    font-size: 18px;
+    font-size: 20px;
     line-height: 1.5;
     margin-bottom: 15px;
 }
 
-
 .btn-contato {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: rgb(250, 247, 247);
-    background-color: #c51111;
+    color: white;
+    background-color: #C51111;
+    border-radius: 5px;
+    border: none;
     width: 200px;
     height: 50px;
-    border-radius: 3px;
-    font-weight: bold;
-    font-size: 14px;
-    text-transform: uppercase;
     cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 16px;
     margin-top: 15px;
-    transition: 0.3s ease-in-out;
+    transition: 0.3s;
 }
 
 .btn-contato:hover {
@@ -97,177 +81,146 @@ p {
     height: 500px;
 }
 
-
-.formulario-fale-conosco {
-    background-color: white;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    padding: 25px;
-    border-radius: 8px;
-    width: 320px;
-    min-width: 280px;
-    min-height: 320px;
-    max-width: 90vw;
-    max-height: 90vh;
-    resize: both;
-    overflow: auto;
-    position: fixed;
-    top: 50%;
-    left: -350px;
-    transform: translateY(-50%);
-    z-index: 30;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-    transition: left 0.5s ease-in-out;
-}
-
-.topo-form {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: #333;
-}
-
-.btn-fechar {
-    cursor: pointer;
-    font-size: 18px;
-    font-weight: bold;
-    color: #666;
-}
-
-.btn-fechar:hover {
-    color: #c51111;
-}
-
-.formulario-fale-conosco input,
-.formulario-fale-conosco textarea {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    outline-color: #18d80f;
-    font-size: 14px;
-}
-
-.formulario-fale-conosco textarea {
-    resize: vertical;
-    flex: 1;
-}
-
-.formulario-fale-conosco button {
-    color: white;
-    background-color: #c51111;
-    height: 45px;
-    min-height: 45px;
-    border-radius: 4px;
-    border: none;
-    font-weight: bold;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.formulario-fale-conosco button:hover {
-    background-color: #9e0d0d;
-}
-
-
-.mascara-formulario {
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.7);
-    z-index: 20;
-    transition: 0.4s ease-in-out;
-}
-
-
-.gatilho-modal:checked~.formulario-fale-conosco {
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
-.gatilho-modal:checked~.mascara-formulario {
-    visibility: visible;
-    opacity: 1;
-    pointer-events: auto;
-}
-
-
 .caixa-video {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
-    height: 100vh;
     z-index: -1;
+    width: 100%;
+    height: 100%;
 }
 
 video {
-    width: 100%;
-    height: 100%;
+    min-height: 100%;
+    min-width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
     object-fit: cover;
 }
 
 .mascara {
     height: 100%;
     width: 100%;
-    background: linear-gradient(109deg, rgba(10, 12, 16, 0.95) 15%, rgba(10, 12, 16, 0.65) 50%, rgba(10, 12, 16, 0.95) 85%);
+    background: linear-gradient(109deg, rgba(10, 12, 16, 0.99) 15%, rgba(10, 12, 16, 0.7) 50%, rgba(10, 12, 16, 0.99) 85%);
     position: fixed;
     top: 0;
     left: 0;
 }
 
-
 .link-whatsapp img {
-    height: 45px;
+    height: 60px;
     position: fixed;
-    right: 25px;
-    bottom: 25px;
-    z-index: 15;
-    cursor: pointer;
-    transition: 0.3s ease-in-out;
+    right: 20px;
+    bottom: 20px;
+    z-index: 5;
+    transition: 0.3s;
 }
 
 .link-whatsapp img:hover {
-    transform: scale(1.15);
+    transform: scale(1.1);
 }
 
+.formulario-fale-conosco {
+    background-color: white;
+    display: flex;
+    gap: 20px;
+    flex-direction: column;
+    position: fixed;
+    top: 30%;
+    left: -350px;
+    padding: 25px;
+    border-radius: 8px;
+    z-index: 20;
+    width: 320px;
+    resize: both;
+    overflow: auto;
+    transition: left 0.5s ease-in-out;
+}
 
+input {
+    height: 40px;
+    border-radius: 5px;
+    border: 1px solid gray;
+    padding-left: 10px;
+    outline-color: #18D80F;
+}
 
+textarea {
+    width: 100%;
+    height: 100px;
+    border-radius: 5px;
+    border: 1px solid gray;
+    padding: 10px;
+    outline-color: #18D80F;
+}
+
+.formulario-fale-conosco button {
+    color: white;
+    background-color: #C51111;
+    border: none;
+    height: 45px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.mascara-formulario {
+    visibility: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(109deg, rgba(10, 12, 16, 0.99) 15%, rgba(10, 12, 16, 0.7) 50%, rgba(10, 12, 16, 0.99) 85%);
+    z-index: 15;
+    transition: visibility 0.5s ease-in-out;
+}
+
+/* RESPONSIVIDADE PARA TABLETS */
 @media (max-width: 1100px) {
+    .caixa-mae {
+        flex-direction: column;
+        padding: 20px 40px;
+        text-align: center;
+    }
+
+    .caixa-principal {
+        width: 85%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .imagem-mario-luigi {
+        height: 400px;
+    }
+}
+
+/* RESPONSIVIDADE PARA CELULARES */
+@media (max-width: 767px) {
     .header {
-        position: relative;
+        margin: 15px;
         justify-content: center;
-        margin: 20px 10px;
-        gap: 15px;
+        gap: 20px;
     }
 
     .header img {
         display: none;
     }
 
-    .header a,
-    .link-menu {
-        font-size: 16px;
+    .header a {
+        font-size: 18px;
     }
 
     .caixa-mae {
-        flex-direction: column;
-        padding: 20px;
-        min-height: auto;
-        text-align: center;
+        padding: 15px 20px;
     }
 
     .caixa-principal {
         width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
     }
 
     .logo-mario {
@@ -275,25 +228,16 @@ video {
     }
 
     p {
-        font-size: 15px;
+        font-size: 16px;
     }
 
     .imagem-mario-luigi {
+        max-width: 80vw;
         height: auto;
-        width: 80vw;
-        max-width: 300px;
-        margin-top: 30px;
-        margin-bottom: 60px;
     }
 
     .formulario-fale-conosco {
         width: 90vw;
-        min-width: auto;
-    }
-
-    .link-whatsapp img {
-        height: 40px;
-        right: 15px;
-        bottom: 15px;
+        top: 20%;
     }
 }
