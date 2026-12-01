@@ -1,22 +1,17 @@
 const form = document.querySelector(".formulario-fale-conosco")
-const mascara = document.querySelector(".mascara-formulario")
-
-function mostrarForm() {
-    form.style.left = "50%"
-    form.style.transform = "translateX(-50%)"
-    mascara.style.visibility = "visible"
-}
+const checkboxModal = document.getElementById("abrir-formulario")
 
 function esconderForm() {
-    form.style.left = "-350px"
-    form.style.transform = "translateX(0)"
-    mascara.style.visibility = "hidden"
+    if (checkboxModal) {
+        checkboxModal.checked = false
+    }
 }
 
 async function enviarOrcamento(event) {
     event.preventDefault()
 
     const botao = form.querySelector("button")
+    const textoOriginal = botao.innerText
     botao.innerText = "Enviando..."
     botao.disabled = true
 
@@ -28,8 +23,11 @@ async function enviarOrcamento(event) {
     formData.append("Problema", document.getElementById("input-mensagem").value)
 
     try {
-        const resposta = await fetch("https://web3forms.com", {
+        const resposta = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
+            headers: {
+                "Accept": "application/json"
+            },
             body: formData
         })
 
@@ -40,12 +38,13 @@ async function enviarOrcamento(event) {
             form.reset()
             esconderForm()
         } else {
-            alert("Erro: " + resultado.message)
+            alert("Erro ao enviar: " + resultado.message)
         }
     } catch (erro) {
-        alert("Erro de rede: verifique sua conexão ou bloqueador de anúncios.")
+        alert("Erro de rede: verifique sua conexão, o Live Server ou bloqueador de anúncios.")
+        console.error(erro)
     } finally {
-        botao.innerText = "Pedir Orçamento"
+        botao.innerText = textoOriginal
         botao.disabled = false
     }
 }
