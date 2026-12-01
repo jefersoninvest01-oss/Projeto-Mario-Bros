@@ -13,7 +13,24 @@ function esconderForm() {
     mascara.style.visibility = "hidden"
 }
 
+function enviarOrcamento(event) {
+    event.preventDefault()
 
+    const nome = document.getElementById("input-nome").value
+    const telefone = document.getElementById("input-telefone").value
+    const mensagem = document.getElementById("input-mensagem").value
+
+    const assunto = encodeURIComponent("Novo Orçamento - Mario & Luigi")
+    const corpo = encodeURIComponent(
+        `Nome: ${nome}\nTelefone: ${telefone}\nProblema: ${mensagem}`
+    )
+
+    const urlGmail = `https://google.com{assunto}&body=${corpo}`
+
+    window.open(urlGmail, "_blank")
+    esconderForm()
+    form.reset()
+}
 
 
 

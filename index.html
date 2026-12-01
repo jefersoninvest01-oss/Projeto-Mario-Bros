@@ -40,13 +40,10 @@
         <img src="./img/whatsapp.png" alt="link para o whatsapp">
     </a>
 
-    <form class="formulario-fale-conosco" action="https://formsubmit.co" method="POST">
-        <input type="hidden" name="_subject" value="Novo Orçamento - Mario & Luigi">
-        <input type="hidden" name="_captcha" value="false">
-
-        <input placeholder="Seu nome" type="text" name="nome" required>
-        <input placeholder="Seu telefone" type="tel" name="telefone" required>
-        <textarea placeholder="Digite seu problema aqui..." name="mensagem" required></textarea>
+    <form class="formulario-fale-conosco" onsubmit="enviarOrcamento(event)">
+        <input id="input-nome" placeholder="Seu nome" type="text" required>
+        <input id="input-telefone" placeholder="Seu telefone" type="tel" required>
+        <textarea id="input-mensagem" placeholder="Digite seu problema aqui..." required></textarea>
         <button type="submit">Pedir Orçamento</button>
     </form>
 
