@@ -8,13 +8,13 @@
 </head>
 <body>
 
-    <div class="mascara-formulario" onclick="esconderForm()"></div>
+    <div class="mascara-formulario" onclick="fecharTudo()"></div>
 
     <header class="header">
         <img src="./img/logo-header.png" alt="logo mario">
-        <a>Home</a>
-        <a href="nossos-servicos.html">Nossos Serviços</a>
-        <a onclick="mostrarForm()">Fale Conosco</a>
+        <a href="#">Home</a>
+        <a onclick="mostrarServicos()" style="cursor: pointer;">Nossos Serviços</a>
+        <a onclick="mostrarForm()" style="cursor: pointer;">Fale Conosco</a>
     </header>
 
     <main class="caixa-mae">
@@ -40,16 +40,51 @@
         <img src="./img/whatsapp.png" alt="link para o whatsapp">
     </a>
 
-        <form class="formulario-fale-conosco" action="https://api.web3forms.com/submit" method="POST">
-    <!-- Sua chave do Web3Forms já configurada -->
-    <input type="hidden" name="access_key" value="47b2d5b5-74e0-4f42-8499-b7408c00efed">
-    <input type="hidden" name="subject" value="Novo Orçamento - Mario & Luigi">
+    <!-- Modal de Nossos Serviços Realizados -->
+    <section class="modal-servicos">
+        <div class="topo-modal">
+            <h2>🔧 Serviços Realizados</h2>
+            <button type="button" class="btn-fechar-modal" onclick="esconderServicos()">✖</button>
+        </div>
 
-    <input placeholder="Seu nome" type="text" name="nome" required>
-    <input placeholder="Seu telefone" type="tel" name="telefone" required>
-    <textarea placeholder="Digite seu problema aqui..." name="mensagem" required></textarea>
-    <button type="submit">Pedir Orçamento</button>
-</form>
+        <div class="lista-servicos-mario">
+            <div class="item-servico">
+                <h3>🍄 Caça-Vazamentos & Reparos</h3>
+                <p>Identificação rápida de vazamentos ocultos em paredes, pisos e tubulações de alta pressão sem quebra-quebra desnecessário.</p>
+            </div>
+
+            <div class="item-servico">
+                <h3>🪠 Desentupimento Geral</h3>
+                <p>Desobstrução completa de pias, ralos, vasos sanitários e redes de esgoto com equipamentos profissionais.</p>
+            </div>
+
+            <div class="item-servico">
+                <h3>🚿 Instalações Hidráulicas</h3>
+                <p>Instalação e troca de torneiras, registros, chuveiros, caixas d'água e tubulações residenciais ou comerciais.</p>
+            </div>
+
+            <div class="item-servico">
+                <h3>🚨 Atendimento Emergencial 24h</h3>
+                <p>Chegamos rápido pelo cano mais próximo para resolver qualquer emergência hidráulica a qualquer hora do dia.</p>
+            </div>
+        </div>
+
+        <button type="button" class="btn-contato" style="width: 100%; margin-top: 16px;" onclick="abrirOrcamentoPelosServicos()">
+            Solicitar Orçamento Agora
+        </button>
+    </section>
+
+    <!-- Formulário Fale Conosco -->
+    <form class="formulario-fale-conosco" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="47b2d5b5-74e0-4f42-8499-b7408c00efed">
+        <input type="hidden" name="subject" value="Novo Orçamento - Mario & Luigi">
+
+        <input placeholder="Seu nome" type="text" name="nome" required>
+        <input placeholder="Seu telefone" type="tel" name="telefone" required>
+        <textarea placeholder="Digite seu problema aqui..." name="mensagem" required></textarea>
+        <button type="submit">Pedir Orçamento</button>
+    </form>
+
     <script src="scripts.js"></script>
 </body>
 </html>
