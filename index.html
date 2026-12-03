@@ -1,14 +1,24 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mario Bros</title>
+    <title>Mario Bros | Encanadores Oficiais</title>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
+
     <div class="mascara-formulario" onclick="fecharTudo()"></div>
+
 
     <header class="header">
         <img src="./img/logo-header.png" alt="logo mario">
@@ -17,11 +27,14 @@
         <a onclick="mostrarForm()" style="cursor: pointer;">Fale Conosco</a>
     </header>
 
+
     <main class="caixa-mae">
         <section class="caixa-principal">
             <img src="./img/logo.png" alt="logo do mario bros" class="logo-mario">
             <p>Encanadores Mario & Luigi - Resolvendo Seus Problemas Hidráulicos Com Estilo!</p>
-            <p>Você já se encontrou em uma situação de emergência com encanamento? Vazamentos inesperados, canos entupidos ou torneiras que não param de pingar? Não se preocupe, porque estamos aqui para salvar o dia! Apresentamos a vocês os encanadores mais famosos do Reino dos Cogumelos - Mario e Luigi!</p>
+            <p>Você já se encontrou em uma situação de emergência com encanamento? Vazamentos inesperados, canos
+                entupidos ou torneiras que não param de pingar? Não se preocupe, porque estamos aqui para salvar o dia!
+                Apresentamos a vocês os encanadores mais famosos do Reino dos Cogumelos - Mario e Luigi!</p>
 
             <button class="btn-contato" onclick="mostrarForm()">Entre em contato</button>
         </section>
@@ -31,16 +44,19 @@
         </div>
     </main>
 
+
     <div class="caixa-video">
         <video src="./img/video.mp4" autoplay muted loop playsinline></video>
         <div class="mascara"></div>
     </div>
 
-    <a href="https://wa.me/5571984765758?text=Quero%20saber%20mais%20sobre%20os%20servi%C3%A7os%20!" class="link-whatsapp" target="_blank">
+
+    <a href="https://wa.me/5571984765758?text=Quero%20saber%20mais%20sobre%20os%20servi%C3%A7os%20!"
+        class="link-whatsapp" target="_blank" rel="noopener noreferrer">
         <img src="./img/whatsapp.png" alt="link para o whatsapp">
     </a>
 
-    <!-- Modal de Nossos Serviços Realizados -->
+
     <section class="modal-servicos">
         <div class="topo-modal">
             <h2>🔧 Serviços Realizados</h2>
@@ -50,32 +66,44 @@
         <div class="lista-servicos-mario">
             <div class="item-servico">
                 <h3>🍄 Caça-Vazamentos & Reparos</h3>
-                <p>Identificação rápida de vazamentos ocultos em paredes, pisos e tubulações de alta pressão sem quebra-quebra desnecessário.</p>
+                <p>Identificação rápida de vazamentos ocultos em paredes, pisos e tubulações de alta pressão sem
+                    quebra-quebra desnecessário.</p>
             </div>
 
             <div class="item-servico">
                 <h3>🪠 Desentupimento Geral</h3>
-                <p>Desobstrução completa de pias, ralos, vasos sanitários e redes de esgoto com equipamentos profissionais.</p>
+                <p>Desobstrução completa de pias, ralos, vasos sanitários e redes de esgoto com equipamentos
+                    profissionais.</p>
             </div>
 
             <div class="item-servico">
                 <h3>🚿 Instalações Hidráulicas</h3>
-                <p>Instalação e troca de torneiras, registros, chuveiros, caixas d'água e tubulações residenciais ou comerciais.</p>
+                <p>Instalação e troca de torneiras, registros, chuveiros, caixas d'água e tubulações residenciais ou
+                    comerciais.</p>
             </div>
 
             <div class="item-servico">
                 <h3>🚨 Atendimento Emergencial 24h</h3>
-                <p>Chegamos rápido pelo cano mais próximo para resolver qualquer emergência hidráulica a qualquer hora do dia.</p>
+                <p>Chegamos rápido pelo cano mais próximo para resolver qualquer emergência hidráulica a qualquer hora
+                    do dia.</p>
             </div>
         </div>
 
-        <button type="button" class="btn-contato" style="width: 100%; margin-top: 16px;" onclick="abrirOrcamentoPelosServicos()">
+        <button type="button" class="btn-contato" style="width: 100%; margin-top: 16px;"
+            onclick="abrirOrcamentoPelosServicos()">
             Solicitar Orçamento Agora
         </button>
     </section>
 
-    <!-- Formulário Fale Conosco -->
+
     <form class="formulario-fale-conosco" action="https://api.web3forms.com/submit" method="POST">
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+            <h3 style="color: #C51111; font-size: 20px;">Fale Conosco</h3>
+            <button type="button" onclick="esconderForm()"
+                style="background: none; border: none; color: #888; font-size: 22px; cursor: pointer; height: auto;">✖</button>
+        </div>
+
         <input type="hidden" name="access_key" value="47b2d5b5-74e0-4f42-8499-b7408c00efed">
         <input type="hidden" name="subject" value="Novo Orçamento - Mario & Luigi">
 
@@ -87,4 +115,5 @@
 
     <script src="scripts.js"></script>
 </body>
+
 </html>
