@@ -122,7 +122,6 @@ video {
     transform: scale(1.1);
 }
 
-
 .formulario-fale-conosco {
     background-color: white;
     display: flex;
@@ -130,7 +129,7 @@ video {
     flex-direction: column;
     position: fixed;
     top: 50%;
-    left: -150%; /* Escondido fora da tela com segurança */
+    left: -150%;
     transform: translateY(-50%);
     padding: 25px;
     border-radius: 8px;
@@ -180,7 +179,6 @@ textarea {
     transition: visibility 0.5s ease-in-out;
 }
 
-
 @media (max-width: 1100px) {
     .caixa-mae {
         flex-direction: column;
@@ -201,7 +199,7 @@ textarea {
     }
 }
 
-
+/* RESPONSIVIDADE PARA CELULARES (AJUSTADO PARA NÃO CORTAR O CORPO) */
 @media (max-width: 767px) {
     .header {
         margin: 15px;
@@ -218,27 +216,43 @@ textarea {
     }
 
     .caixa-mae {
-        padding: 15px 20px;
+        min-height: auto;
+        padding: 15px 20px 60px 20px; /* Espaço inferior para o pé não encostar no fundo */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
 
     .caixa-principal {
         width: 100%;
+        margin-bottom: 25px;
     }
 
     .logo-mario {
-        height: 140px;
+        height: 120px;
     }
 
     p {
-        font-size: 16px;
+        font-size: 15px;
+        line-height: 1.4;
     }
 
+    .caixa-imagem {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+
+    /* CORREÇÃO DO CORPO DO MARIO: cabe por inteiro em telas pequenas */
     .imagem-mario-luigi {
-        max-width: 80vw;
+        width: auto;
+        max-width: 85vw;
+        max-height: 48vh;    /* Limita a altura para nunca cortar as pernas */
         height: auto;
+        object-fit: contain; /* Exibe a imagem integral sem cortes */
     }
 
-    
     .formulario-fale-conosco {
         width: 90vw;
         max-width: 320px;
